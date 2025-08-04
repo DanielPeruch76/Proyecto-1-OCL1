@@ -1,0 +1,125 @@
+package Analizador;
+
+import java_cup.runtime.Symbol;
+import java.util.*;
+import Interfaces.Expresion;
+import Interfaces.Instruccion;
+import Instrucciones.AgregarConjunto;
+import Instrucciones.Operaciones;
+import Instrucciones.AgregarConjuntoNotacion2;
+import Instrucciones.EvaluarElementos;
+import Expresiones.DevolverElementos;
+import Expresiones.Union;
+import Expresiones.Diferencia;
+import Expresiones.Interseccion;
+import Expresiones.Complemento;
+import Reporte.Errores;
+
+
+parser code {:
+
+    public LinkedList<Instruccion> AST;
+    public LinkedList<String> syntaxErrors = new LinkedList<>();
+
+    @Override
+    public void unrecovered_syntax_error(Symbol s) throws Exception {
+        syntaxErrors.add("Unrecoverable syntax error at line " + s.left + ", column " + s.right);
+        Reporte.Errores.GuardarError("Sintactico","Error no recuperable",String.valueOf(s.left),String.valueOf(s.right));
+    }
+
+    @Override
+    public void report_error(String message, Object info) {
+        Symbol s=(Symbol) info;
+        syntaxErrors.add("Syntax error at line " + s.left + ", column " + s.right + ": " + message);
+        Reporte.Errores.GuardarError("Sintactico",message,String.valueOf(s.left),String.valueOf(s.right));
+    }
+
+    @Override
+    public void report_fatal_error(String message, Object info) {
+        Symbol s = (Symbol) info;
+        syntaxErrors.add("Fatal syntax error at line " + s.left + ", column " + s.right + ": " + message);
+        Reporte.Errores.GuardarError("Sintactico",message,String.valueOf(s.left),String.valueOf(s.right));
+        // Modo pánico: Descartar tokens hasta un punto de sincronización y almacenar los tokens descartados como errores.
+        Symbol token;
+        do {
+            try {
+                token = scan();
+                if (token != null) {
+                    syntaxErrors.add("Discarded token at line " + token.left + ", column " + token.right + ": " + token.value);
+                    Reporte.Errores.GuardarError("Lexico","Caracter descartado: "+String.valueOf(token.value),String.valueOf(token.left),String.valueOf(token.right));
+                }
+            } catch (Exception e) {
+                break;
+            }
+        } while (token.sym != sym.PYC && token.sym != sym.EOF);  // punto de sincronización
+    }
+:}
+
+terminal String CONJUNTO, UNION, INTERSECCION, MENOS, COMPLEMENTO;
+terminal String VARIABLE;
+terminal String ELEMENTO;
+terminal String OPERACION;
+terminal String LLAVEDERECHA, LLAVEIZQUIERDA, DOSPUNTOS, COMA;
+terminal String MAYOR, PYC, RANGO, PARENTESISIZQUIERDO, PARENTESISDERECHO, EVALUACION;
+
+non terminal inicio;
+non terminal LinkedList <Instruccion> instrucciones;
+non terminal Instruccion instruccion;
+non terminal Instruccion conjunto_definicion;
+non terminal Set<Character> conjunto_elementos;
+non terminal DevolverElementos conjunto;
+non terminal Expresion expresion;
+non terminal Operaciones establecer_operacion;
+non terminal EvaluarElementos evaluar_elementos;
+
+start with inicio;
+
+inicio ::= LLAVEIZQUIERDA instrucciones:i LLAVEDERECHA {: parser.AST = i; :}
+      ;
+
+instrucciones ::= instrucciones:i instruccion:j {: RESULT = i; RESULT.add(j); :}
+                | instruccion:i {: RESULT = new LinkedList<Instruccion>(); RESULT.add(i); :}
+                ;
+
+instruccion ::=  conjunto_definicion:s {: RESULT = s; :}
+                | establecer_operacion:s {: RESULT = s; :}
+                | evaluar_elementos:s {: RESULT = s; :}
+                | error {: Reporte.Errores.GuardarError("Sintactico","Error en establecer operacion","2","2"); RESULT = null; :}
+                ;
+
+conjunto_definicion ::= CONJUNTO DOSPUNTOS VARIABLE:n MENOS MAYOR conjunto_elementos:c PYC  {: RESULT = new AgregarConjunto(n, c); :}
+                |CONJUNTO DOSPUNTOS VARIABLE:n MENOS MAYOR ELEMENTO:a RANGO ELEMENTO:b PYC  {: RESULT = new AgregarConjuntoNotacion2(n,a,b); :}
+                |CONJUNTO DOSPUNTOS VARIABLE:n MENOS MAYOR error PYC  {: Reporte.Errores.GuardarError("Sintactico","Error en establecer conjunto","2","2");
+                                                                         RESULT = new AgregarConjunto(n,new HashSet<>()); 
+                                                                      :}
+                |error PYC  {: Reporte.Errores.GuardarError("Sintactico","Error en establecer conjunto","2","2");
+                                                                         RESULT = null; 
+                                                                      :}                                                      
+                ;
+
+conjunto_elementos ::= conjunto_elementos:c COMA ELEMENTO:n {: RESULT = c; c.add(n.charAt(0)); :}
+                    | ELEMENTO:n {: RESULT = new HashSet<>(); RESULT.add(n.charAt(0)); :}
+                    | error PYC {: 
+                                Reporte.Errores.GuardarError("Sintactico","Error en establecer elementos","2","2"); 
+                                RESULT = new HashSet<>(); 
+                            :}
+                    ;
+
+conjunto ::=  VARIABLE:c  {: RESULT = new DevolverElementos(c); :}
+           ;
+
+establecer_operacion ::= OPERACION DOSPUNTOS VARIABLE:c MENOS MAYOR expresion:e PYC {: RESULT = new Operaciones(e,c); :}
+                        |OPERACION DOSPUNTOS VARIABLE:c MENOS MAYOR error PYC {:
+                                                                                Reporte.Errores.GuardarError("Sintactico","Error en establecer operacion","2","2"); 
+                                                                                RESULT = null; 
+                                                                              :}
+             ;
+
+evaluar_elementos ::= EVALUACION PARENTESISIZQUIERDO LLAVEIZQUIERDA conjunto_elementos:a LLAVEDERECHA COMA VARIABLE:b PARENTESISDERECHO PYC {: RESULT = new EvaluarElementos(a,b); :}
+            ;
+
+expresion ::= LLAVEIZQUIERDA conjunto:c LLAVEDERECHA {: RESULT = c; :}
+       | UNION expresion:e1 expresion:e2 {: RESULT = new Union(e1, e2); :}
+       | INTERSECCION expresion:e1 expresion:e2 {: RESULT = new Interseccion(e1, e2); :}
+       | MENOS expresion:e1 expresion:e2 {: RESULT = new Diferencia(e1, e2); :}
+       | COMPLEMENTO expresion:e {: RESULT = new Complemento(e); :};

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Instrucciones/AgregarConjunto.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Interfaces/Expresion.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Expresiones/Diferencia.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/danper_76_ocl1_proyecto1/Interfaz.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Reporte/Errores.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Reporte/ArchivoJson.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Expresiones/Union.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Analizador/parser.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Expresiones/DevolverElementos.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Analizador/Generador.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/ManejoGlobal/VariablesEstaticas.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Arbol/TablaSimbolos.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Analizador/Parser.cup</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Instrucciones/AgregarConjuntoNotacion2.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Instrucciones/Operaciones.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Expresiones/Interseccion.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/danper_76_ocl1_proyecto1/DanPer_76_OCL1_Proyecto1.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/ManejoGlobal/ContruccionConjuntos.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Instrucciones/EvaluarElementos.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Reporte/Tokens.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/build.xml</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Analizador/Lexer.jflex</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Analizador/Lexer.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Analizador/sym.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/Expresiones/Complemento.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/ManejoGlobal/CrearImagen.java</file>
+            <file>file:/C:/Users/danie/Desktop/Universidad/Segundo%20Semestre%202024/Organización%20de%20Lenguajes%20y%20Compiladores%201/Proyecto1/DanPer_76_OCL1_Proyecto1/src/ManejoGlobal/Graficas.java</file>
+        </group>
+    </open-files>
+</project-private>
